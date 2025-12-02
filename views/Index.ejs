@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mon miniblog</title>
+</head>
+
+<body>
+    <h1>toutes les publications</h1>
+    <p><a href="/new">Créer un nouvel article</a></p>
+
+    <% if (articles.length===0) { %>
+        <p>Aucun article n'a encore été publié. Soyez le premier !</p>
+        <% } %>
+            <% articles.forEach(article=> { %>
+                <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 15px;">
+                    <h2>
+                        <a href="/article/<%= article.id %>">
+                            <%= article.title %>
+                        </a>
+                    </h2>
+                    <p>
+                        <%= article.content.substring(0, 150) %>...
+                    </p>
+                    <small>Publié le: <%= new Date(article.created_at).toLocaleDateString() %></small>
+                </div>
+                <% }) %>
+</body>
+
+</html>

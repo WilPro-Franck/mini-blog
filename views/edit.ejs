@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier <%= article.title %>
+    </title>
+</head>
+
+<body>
+    <h1>Modifier l'article : <%= article.title %>
+    </h1>
+    <p><a href="/article/<%= article.id %>">Annuler et revenir</a></p>
+
+    <form action="/edit/<%= article.id %>" method="POSt">
+        <label for="title">Titre :</label><br>
+        <input type="text" id="title" name="title" value="<% article.title %>" required><br><br>
+
+        <labe for="content">Contenu :</labe><br>
+        <textarea id="content" name="content" rows="10" required><%= article.content %></textarea><br><br>
+
+        <button type="submit">Enregistrer les modifications</button>
+    </form>
+</body>
+
+</html>

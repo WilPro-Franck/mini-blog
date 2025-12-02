@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Créer un article</title>
+</head>
+
+<body>
+    <h1>Créer un nouvel article</h1>
+    <p><a href="/">Retour à la liste</a></p>
+
+    <form action="/articles" method="POST">
+        <label for="title">Titre :</label><br>
+        <input type="text" id="title" name="title" required><br><br>
+
+        <labe for="content">Contenu :</labe><br>
+        <textarea id="content" name="content" rows="10" required></textarea><br><br>
+
+        <button type="submit">Publier l'article</button>
+    </form>
+</body>
+
+</html>

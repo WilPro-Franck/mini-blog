@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>
+        <%= article.title %>
+    </title>
+</head>
+
+<body>
+    <p><a href="/">Retour à la liste </a></p>
+
+    <h1>
+        <%= article.title %>
+    </h1>
+    <small>Publié le: <%= new Date(article.created_at).toLocaleDateString() %></small>
+    <div>
+        <a href="/edit/<%= article.id %>" style="margin-right: 15px;">[Modifier]</a>
+        <form method="POST" action="/article/delete/<%= article.id %>" style="display: inline;">
+            <button type="submit"
+                onclick="return confirm('Etes vous sur de vouloir supprimer cet article ?');">[Supprimer]</button>
+        </form>
+    </div>
+
+    <hr>
+    <p style="white-space: pre-wrap;">
+        <%= article.content %>
+    </p>
+</body>
+
+</html>
